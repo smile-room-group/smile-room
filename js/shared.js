@@ -371,7 +371,11 @@ function setupFaqBot(faqData, telHref, telLabel, ctaHref) {
   const btn = document.createElement("button");
   btn.className = "faq-bot-btn";
   btn.setAttribute("aria-label", "よくある質問を開く");
-  btn.innerHTML = `<span>💬</span> よくある質問`;
+  btn.innerHTML = `<span aria-hidden="true">💬</span><span class="faq-bot-label">よくある質問</span>`;
+  // 最初の画面（料金・予約ボタン）に重ならないよう、少しスクロールしてから出す
+  const showBtn = () => btn.classList.toggle("is-shown", window.scrollY > 480);
+  window.addEventListener("scroll", showBtn, { passive: true });
+  showBtn();
 
   const panel = document.createElement("div");
   panel.className = "faq-bot-panel";

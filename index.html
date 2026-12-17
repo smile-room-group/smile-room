@@ -153,7 +153,7 @@ body.page-top {
 }
 .header-btn {
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   padding: 8px 16px;
   border-radius: 100px;
@@ -232,7 +232,7 @@ body.page-top {
   border: 1px solid var(--line);
   border-radius: 100px;
   padding: 6px 18px 6px 10px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-soft);
   letter-spacing: 0.08em;
@@ -383,7 +383,7 @@ body.page-top {
   align-items: center;
   gap: 6px;
   border-radius: 100px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 5px 14px;
@@ -407,7 +407,7 @@ body.page-top {
 .f-vacancy {
   background: oklch(0.93 0.06 145 / 0.22);
   color: oklch(0.35 0.13 145);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 100px;
@@ -588,7 +588,7 @@ body.page-top {
   color: var(--ink);
 }
 .compare-who {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   margin-bottom: 14px;
@@ -754,8 +754,9 @@ body.page-top {
 }
 .map-card-link:hover { gap: 8px; }
 @media (max-width: 768px) {
-  .map-grid { grid-template-columns: minmax(0, 1fr); }
-  .map-card-frame iframe { height: 240px; }
+  .map-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* スマホは上の全体地図と重複するので、施設ごとの地図は出さない（「Googleマップで開く」は残す） */
+  .map-card-frame { display: none; }
 }
 
 /* ===== FEATURES ===== */
@@ -883,7 +884,7 @@ body.page-top {
   margin-bottom: 36px;
 }
 .cta-tel-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   color: var(--pink-500);
@@ -913,7 +914,7 @@ body.page-top {
 }
 .cta-tel-col { text-align: center; }
 .cta-facility-name {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--pink-500);
@@ -966,12 +967,12 @@ body.page-top {
   margin-bottom: 8px;
 }
 .footer-catch {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-mute);
   line-height: 1.7;
   margin-bottom: 18px;
 }
-.footer-addr { font-size: 12px; color: var(--ink-mute); line-height: 1.9; }
+.footer-addr { font-size: 14px; color: var(--ink-mute); line-height: 1.9; }
 .footer-col h4 {
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 14px;
@@ -991,13 +992,13 @@ body.page-top {
   background: oklch(0.22 0.02 45);
   padding: 18px 24px;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   color: oklch(0.6 0.01 45);
 }
 
 /* ===== STATION INFO ===== */
 .f-station {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-mute);
   margin-bottom: 20px;
   padding-left: 10px;
@@ -1191,7 +1192,7 @@ body.page-top {
 .comp-card.featured h3 { color: var(--pink-600); font-size: 18px; }
 .comp-card-tagline {
   text-align: center;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-mute);
   margin-bottom: 14px;
 }
@@ -1202,7 +1203,7 @@ body.page-top {
 }
 .comp-row:first-of-type { border-top: none; }
 .comp-row dt {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-mute);
   font-weight: 600;
   line-height: 1.4;
@@ -1220,16 +1221,23 @@ body.page-top {
 .comp-row dd small {
   display: block;
   font-weight: 400;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-mute);
   margin-top: 1px;
   min-height: 1.4em;
 }
 
 /* スマホ：1カラムに積み上げ、スマイルームを先頭に */
+.comp-swipe-hint { display: none; text-align: center; font-size: 13px; color: var(--ink-mute); margin: 4px 0 0; }
+/* 3枚を縦に積むと画面約2.5枚分になるため、横にめくる形にする（2026-12-18） */
 @media (max-width: 780px) {
-  .comp-cards { grid-template-columns: minmax(0, 1fr); }
+  .comp-cards {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -24px; padding: 4px 24px 12px; scroll-padding-inline: 24px;
+  }
+  .comp-card { flex: 0 0 84%; scroll-snap-align: start; }
   .comp-card.featured { transform: none; order: -1; }
+  .comp-swipe-hint { display: block; }
 }
 
 /* ===== REVEAL ANIMATION ===== */
@@ -1256,7 +1264,7 @@ body.page-top {
   .top-logo { font-size: 18px; white-space: nowrap; }
   .top-logo small { font-size: 8px; }
   .header-actions { gap: 8px; }
-  .header-btn { font-size: 11px; padding: 7px 12px; white-space: nowrap; }
+  .header-btn { font-size: 13px; padding: 7px 12px; white-space: nowrap; }
   .compare-table { min-width: 560px; }
   .orb1 { width: 240px; height: 240px; }
   .orb2 { width: 180px; height: 180px; }
@@ -1516,6 +1524,7 @@ body.page-top {
         </dl>
       </div>
     </div>
+    <p class="comp-swipe-hint">横にめくって、ほかの住まいと比べる →</p>
     <p style="margin-top:16px;font-size:13px;color:var(--ink-mute);text-align:center;">※ 費用は目安です。施設・介護度により異なります。</p>
   </div>
 </section>
