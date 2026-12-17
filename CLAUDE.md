@@ -39,7 +39,10 @@ smile-room-website/
 ## デザインテーマ
 
 - **カラー**: OKLch色空間で `css/styles.css` の `:root` に定義（`--pink-50〜600` 等のダスティローズ系、`--bg`/`--bg-warm`/`--ink`系）。テーマ切替は `data-theme="cream"` / `"sakura-leaf"` 属性
-- **フォント**: Noto Sans JP（本文）+ Zen Maru Gothic（見出し）、Google Fonts、`font-feature-settings: "palt"` で和文詰め最適化
+- **フォント**: Noto Sans JP（本文）+ Zen Maru Gothic（見出し）、`css/fonts/` に自前ホスティング、`font-feature-settings: "palt"` で和文詰め最適化
+  - `css/fonts/` は**サイトで使っている文字だけに絞った生成物**（ちらつき対策、2026-12-18）。元フォントは `scripts/font-src/`
+  - **文章（特に新しい漢字）を足したら `python scripts/build_fonts.py` で作り直し、`--check` が OK になってからコミットする**（作り直さないと、その字だけ別の書体で出る）
+  - 各ページの `<head>` で、よく使う4本（Zen Maru 700・500〔トップは900〕、Noto 400・700）を preload している
 - 色・余白を変えるときは必ず `css/styles.css` の CSS変数を編集する（ページ内の直書きスタイルを増やさない）
 
 ## 共通ナビ・フッター
