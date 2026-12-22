@@ -117,9 +117,14 @@
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
-p, li, dt, dd, figcaption, caption, blockquote {
+/* 言葉の途中で改行しない（文節で折り返す）。auto-phrase の無い Safari・Firefox は js/phrase.js が受け持つ */
+body {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+.phrase body { word-break: keep-all; }
+a[href^="tel:"] { white-space: nowrap; }
 
 html { scroll-behavior: smooth; }
 
@@ -925,6 +930,7 @@ details[open] .faq-chevron { transform: rotate(180deg); }
   border-bottom: 1px solid var(--line-soft);
 }
 .compare-table thead th {
+  white-space: nowrap;
   background: var(--bg-warm);
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 14px;

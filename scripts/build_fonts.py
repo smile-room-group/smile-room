@@ -35,6 +35,8 @@ def source_files():
     for p in ROOT.rglob("*"):
         if p.suffix not in (".html", ".js", ".css") or not p.is_file():
             continue
+        if p.name == "phrase.js":  # 改行の規則だけで、画面に出す文字を持たない
+            continue
         if SKIP_DIRS & set(p.relative_to(ROOT).parts):
             continue
         yield p

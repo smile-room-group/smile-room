@@ -29,7 +29,9 @@ FACES = {
     "Zen Maru Gothic": ("ZenMaruGothic", [500, 700, 900]),
     "Noto Sans JP": ("NotoSansJP", [400, 500, 600, 700]),
 }
-BLOCK = re.compile(rb'<style id="firstview-fonts">.*?</style>\r?\n', re.S)
+# 埋め込んだ書体は、読み取りを先に始めておかないと、代わりの書体で一度組まれて表示がずれる
+LOAD = "<script>document.fonts.forEach(function(f){if(f.display==='block')f.load()})</script>"
+BLOCK = re.compile(rb'<style id="firstview-fonts">.*?</style>(?:' + re.escape(LOAD.encode()) + rb')?\r?\n', re.S)
 COLLECT = """() => {
   const out = {};
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -130,7 +132,7 @@ def style(faces):
             f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:block;'
             f"src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()}) format(\"woff2\");unicode-range:{rng}}}"
         )
-    return ('<style id="firstview-fonts">' + "".join(css) + "</style>\n").encode()
+    return ('<style id="firstview-fonts">' + "".join(css) + "</style>" + LOAD + "\n").encode()
 
 
 def main():
