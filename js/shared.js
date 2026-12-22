@@ -110,16 +110,25 @@
 
   /* ===== reveal on scroll ===== */
   function setupReveal() {
+    const els = [...document.querySelectorAll(".reveal")];
+    const show = el => { el.classList.remove("reveal-wait"); el.classList.add("in"); };
+    if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           const delay = e.target.dataset.delay ? parseInt(e.target.dataset.delay) * 120 : 0;
-          setTimeout(() => e.target.classList.add("in"), delay);
+          setTimeout(() => show(e.target), delay);
           io.unobserve(e.target);
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    // 画面より下にある要素だけ見えなくして待たせる（見えている要素は消さない）
+    const below = els.map(el => el.getBoundingClientRect().top > window.innerHeight);
+    els.forEach((el, i) => {
+      if (!below[i]) { show(el); return; }
+      el.classList.add("reveal-wait");
+      io.observe(el);
+    });
   }
 
   /* ===== floating bar ===== */
@@ -188,7 +197,7 @@
   /* ===== anchor menu ===== */
   function setupAnchorMenu() {
     const anchors = document.querySelectorAll(".anchor-menu a");
-    if (!anchors.length) return;
+    if (!anchors.length || !("IntersectionObserver" in window)) return;
     const sections = Array.from(anchors)
       .map(a => document.querySelector(a.getAttribute("href")))
       .filter(Boolean);

@@ -125,6 +125,10 @@
 .about-quote em { font-style: normal; background: linear-gradient(transparent 65%, oklch(0.92 0.04 225 / 0.6) 65%); }
 .about-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .about-imgs .img-placeholder { aspect-ratio: 3/4; }
+.about-imgs img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); }
+.about-imgs img:nth-child(2) { margin-top: 40px; }
+.about-imgs.single { grid-template-columns: minmax(0, 1fr); }
+.about-imgs.single img { aspect-ratio: 4/3; }
 .about-imgs .img-placeholder:nth-child(2) { margin-top: 40px; }
 .about-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
 @media (max-width: 700px) { .about-pillars { grid-template-columns: minmax(0, 1fr); } }
@@ -235,7 +239,7 @@
 .faq-card .a { font-size: 16px; color: var(--ink-soft); line-height: 1.9; padding-left: 40px; margin: 0; }
 
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="../css/icons.css">
 </head>
 <body data-vacancy="true">
 
@@ -349,9 +353,8 @@
 <section class="section about" data-screen-label="02 私たちについて">
   <div class="container">
     <div class="about-grid">
-      <div class="about-imgs reveal">
-        <div class="img-placeholder">[ 入居者の方の<br>笑顔のカット ]</div>
-        <div class="img-placeholder">[ 共有スペースで<br>くつろぐ様子 ]</div>
+      <div class="about-imgs single reveal">
+        <img src="../images/chiharadai-building.jpg" alt="スマイルームちはら台の建物" width="900" height="675" loading="lazy">
       </div>
       <div class="reveal">
         <span class="eyebrow">私たちについて</span>
@@ -510,48 +513,48 @@
       <p class="section-lede">「個室の安心」と「みんなで集える場所」、両方をたいせつにしました。</p>
     </div>
     <div class="facility-list">
-      <div class="facility reveal">
-        <div class="img-placeholder">[ 個室 / 介護用ベッド付き居室<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ 個室 / 介護用ベッド付き居室<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag">全室個室</span>
           <h3>介護用ベッド付きの安心個室</h3>
           <p>介護用ベッド・エアコン・トイレ・洗面台・ナースコールを完備。重い荷物の持ち込みは不要で、すぐに新生活を始められます。</p>
         </div>
       </div>
-      <div class="facility reveal">
-        <div class="img-placeholder">[ 浴室 / 手すり付き浴室<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ 浴室 / 手すり付き浴室<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag">安心入浴</span>
           <h3>手すり付き浴室・シャワーチェア</h3>
           <p>手すり付きの浴室とシャワーチェアを完備。週3回以上の入浴が可能です。入浴介助が必要な場合は外部サービスをご活用いただけます。</p>
         </div>
       </div>
-      <div class="facility reveal">
-        <div class="img-placeholder">[ 食堂 / みんなで食事の様子<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ 食堂 / みんなで食事の様子<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag tag-leaf">共有スペース</span>
           <h3>みんなで集う食堂</h3>
           <p>管理栄養士監修の毎日の食事を食堂でご提供。季節の行事食・おやつレクも好評です。食事の時間が入居者同士の交流の場にもなっています。</p>
         </div>
       </div>
-      <div class="facility reveal">
-        <div class="img-placeholder">[ エレベーター・廊下<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ エレベーター・廊下<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag">バリアフリー</span>
           <h3>段差のない動線・エレベーター</h3>
           <p>居室から食堂・浴室まですべてバリアフリー設計。手すり完備の廊下とエレベーターで、安心して移動できます。</p>
         </div>
       </div>
-      <div class="facility reveal">
-        <div class="img-placeholder">[ ラウンジ / 談話スペース<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ ラウンジ / 談話スペース<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag tag-leaf">共有スペース</span>
           <h3>くつろぎのラウンジ</h3>
           <p>テレビや本を楽しんだり、ご家族と過ごしたり。気軽に立ち寄れる談話スペースです。</p>
         </div>
       </div>
-      <div class="facility reveal">
-        <div class="img-placeholder">[ 機能訓練 / 体操の様子<br>4:3 横長 ]</div>
+      <div class="facility no-photo reveal">
+        <!-- 写真がそろったら戻す（親の no-photo も外す）: <div class="img-placeholder">[ 機能訓練 / 体操の様子<br>4:3 横長 ]</div> -->
         <div class="facility-body">
           <span class="tag tag-leaf">アクティビティ</span>
           <h3>機能訓練・体操教室</h3>
@@ -743,7 +746,7 @@
     <div style="text-align:center;margin-bottom:40px;">
       <span class="eyebrow">ご家族の方へ</span>
       <h2 class="section-title">「ここで大丈夫？」の<br>不安にお答えします</h2>
-      <p class="section-lede">入居をご検討のご家族からよくいただく4つのご心配にお答えします。</p>
+      <p class="section-lede" style="margin-left:auto;margin-right:auto;">入居をご検討のご家族からよくいただく4つのご心配にお答えします。</p>
     </div>
     <div class="family-hub-grid">
       <!-- カード① 費用 -->

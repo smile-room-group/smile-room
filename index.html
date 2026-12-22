@@ -895,7 +895,7 @@ body.page-top {
   display: block;
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 900;
-  font-size: clamp(38px, 6vw, 56px);
+  white-space: nowrap; font-size: clamp(30px, 9vw, 56px);
   color: var(--pink-600);
   text-decoration: none;
   letter-spacing: 0.02em;
@@ -1241,14 +1241,8 @@ body.page-top {
 }
 
 /* ===== REVEAL ANIMATION ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
+.reveal:not(.reveal-wait) {
   transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
-}
-.reveal.in {
-  opacity: 1;
-  transform: none;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -1275,7 +1269,7 @@ body.page-top {
 }
 
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="css/icons.css">
 </head>
 <body class="page-top">
 
@@ -1762,15 +1756,24 @@ body.page-top {
 
 /* スクロールフェードイン（トップページ） */
 (function() {
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function show(el) { el.classList.remove('reveal-wait'); el.classList.add('in'); }
+  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
       if (!e.isIntersecting) return;
       var delay = e.target.dataset.delay ? parseInt(e.target.dataset.delay) * 100 : 0;
-      setTimeout(function() { e.target.classList.add('in'); }, delay);
+      setTimeout(function() { show(e.target); }, delay);
       io.unobserve(e.target);
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+  // 画面より下にある要素だけ見えなくして待たせる（見えている要素は消さない）
+  var below = els.map(function(el) { return el.getBoundingClientRect().top > window.innerHeight; });
+  els.forEach(function(el, i) {
+    if (!below[i]) { show(el); return; }
+    el.classList.add('reveal-wait');
+    io.observe(el);
+  });
 })();
 
 </script>
