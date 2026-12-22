@@ -28,13 +28,12 @@ smile-room-website/
 - ビルド不要（静的ファイル直接配信）
 - ブランチ `feature/website-brushup` が残存中。作業前に `git branch -a` で今どのブランチか確認すること
 
-### レビュー用サイトとの同期（重要）
+### レビュー用サイト（同期は終了・公開は継続）
 
-- 別リポジトリ `smile-room-group/smile-room-review`（git remote名 `review`）にレビュー確認用サイトが存在し、`https://smile-room-group.github.io/smile-room-review/` で公開されている
-- 実体は `.claude/worktrees/review-comments/`（ブランチ `worktree-review-comments`）。社長・代表など関係者はこちらのURLで確認していることがある
-- **本番用（`main`）にバグ修正をpushしたら、その都度 `worktree-review-comments` ブランチにも同じ修正を反映し `review` リモートへpushする**（例: `git cherry-pick <commit>` → `git push review worktree-review-comments:main`）
-- ただし `worktree-review-comments` はレビューコメント対応で独自の変更が乗っている場合がある。cherry-pickでコンフリクトが起きたら自動解決せず、ユーザーに確認する
-- 「直らない」という報告を受けたら、まずどちらのURLを見ているか確認すること（2026-07-27、この確認漏れで原因特定に時間がかかった実例あり）
+- 別リポジトリ `smile-room-group/smile-room-review`（git remote名 `review`）が `https://smile-room-group.github.io/smile-room-review/` で公開されたまま残っている。**中身は2026-07-29時点で、本番（`main`）より古い**
+- 2026-09-06 に `worktree-review-comments` ブランチと worktree を削除し、本番の修正を毎回反映する運用は終わった。例外は 2026-12-22 のフォントのちらつき対策だけ（I指示「フォントだけ直す」、`6169290`）
+- 直すよう頼まれたら `review` リモートを一時フォルダに clone して作業し、`main` へ push する。文章を変えたらそのリポジトリの `scripts/build_fonts.py` も回す
+- 「直らない」という報告を受けたら、まずどちらのURLを見ているか確認すること（2026-07-27・2026-12-22 に実例あり）
 
 ## デザインテーマ
 
