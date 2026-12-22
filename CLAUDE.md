@@ -41,6 +41,8 @@ smile-room-website/
 - **フォント**: Noto Sans JP（本文）+ Zen Maru Gothic（見出し）、`css/fonts/` に自前ホスティング、`font-feature-settings: "palt"` で和文詰め最適化
   - `css/fonts/` は**サイトで使っている文字だけに絞った生成物**（ちらつき対策、2026-12-18）。元フォントは `scripts/font-src/`
   - **文章（特に新しい漢字）を足したら `python scripts/build_fonts.py` で作り直し、`--check` が OK になってからコミットする**（作り直さないと、その字だけ別の書体で出る）
+  - **最初の画面の文字の書体は、各ページの `<head>` の `<style id="firstview-fonts">` に埋め込んである**（書体が一瞬変わるのを防ぐ、2026-12-22）。手で編集しない。文章・見出し・メニュー・書体の太さを変えたら、`build_fonts.py` の後に `python scripts/build_firstview_fonts.py` で作り直し、`--check` が OK になってからコミットする（Playwright を使う）
+  - ヘッダーとパンくずは JS が後から入れるので、`css/styles.css` の `[data-site-header]` で高さ（93px／パンくず付き133.6px）を先に空けてある。ヘッダーの高さを変えたらここも直す
   - 各ページの `<head>` で、よく使う4本（Zen Maru 700・500〔トップは900〕、Noto 400・700）を preload している
 - **アイコン**: `css/icons.css` に使う11個だけを持つ（外部CDNは使わない）。足し方はファイルの冒頭にある
 - **写真・体験談の欄は隠してある（2026-12-22）**: 写真が来たら各ページのコメントを外し、親の `no-photo` を外す。「入居者の声」は本物がそろったらコメントを外す（おゆみ野トップはページ内リンクも戻す）

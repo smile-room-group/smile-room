@@ -217,6 +217,11 @@ img { max-width: 100%; display: block; }
 }
 
 /* ============= ヘッダー ============= */
+/* ヘッダーとパンくずは JS が後から入れるので、場所を先に空けておく（入った時に下がずれない） */
+@media screen {
+  [data-site-header] { min-height: 93px; }
+  body[data-breadcrumb] [data-site-header] { min-height: 133.6px; }
+}
 .site-header {
   position: sticky;
   top: 0;
